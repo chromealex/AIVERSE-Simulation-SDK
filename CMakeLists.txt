@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.20)
+project(AiverseSimulation VERSION 0.1.0 LANGUAGES CXX)
+
+add_library(aiverse_simulation INTERFACE)
+add_library(Aiverse::Simulation ALIAS aiverse_simulation)
+target_compile_features(aiverse_simulation INTERFACE cxx_std_20)
+target_include_directories(aiverse_simulation INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    add_executable(campus_demo examples/campus.cpp)
+    target_link_libraries(campus_demo PRIVATE Aiverse::Simulation)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_executable(campus_tests tests/campus.cpp)
+        target_link_libraries(campus_tests PRIVATE Aiverse::Simulation)
+        add_test(NAME campus_queue COMMAND campus_tests)
+    endif()
+endif()
