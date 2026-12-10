@@ -39,3 +39,14 @@ Arrivals must be nonnegative and nondecreasing. Durations must be positive.
 Invalid values raise `std::invalid_argument`. Departure beyond the signed
 64-bit minute range raises `std::overflow_error`. An empty day returns an
 empty list of waits and zero summary values.
+
+## Aggregate aisle occupancy fixture
+
+Run `./build/aisle_demo` to print [the sample CSV](examples/aisle_load.csv).
+The independent header `<aiverse/simulation/aisle_load.hpp>` provides
+`aiverse::simulation::aisle_load::at(minute)` and `write_csv(stream, minutes)`.
+Each row records four synthetic counts from 0 to 10 inclusive, starting at minute 0.
+The fixture repeats every 24 minutes. Use A for a gradual rise and fall, B for
+a constant baseline, C for a four-minute surge and D for alternating loads.
+The counts are generated directly with no individual entities or movement.
+These artificial patterns test forecast behavior, not real warehouse accuracy.
