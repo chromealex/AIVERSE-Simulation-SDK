@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/on-dark.svg">
+  <img src="docs/brand/on-light.svg" width="540" alt="Simulation SDK for AIVERSE ENGINE">
+</picture>
+
 # AIVERSE Simulation SDK
 
 A C++20 toolkit for queueing and process experiments, shared by the AIVERSE
