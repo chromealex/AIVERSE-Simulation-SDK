@@ -1,0 +1,10 @@
+{
+  "horizonMs": 60,
+  "pools": [{ "id": 1, "capacity": 1 }],
+  "jobs": [
+    { "id": 1, "arrivalMs": 0, "steps": [{ "pool": 1, "durationMs": 5 }] },
+    { "id": 2, "arrivalMs": 2, "steps": [{ "pool": 1, "durationMs": 4 }] },
+    { "id": 3, "arrivalMs": 4, "steps": [{ "pool": 1, "durationMs": 3 }] },
+    { "id": 4, "arrivalMs": 15, "steps": [{ "pool": 1, "durationMs": 2 }] }
+  ]
+}
