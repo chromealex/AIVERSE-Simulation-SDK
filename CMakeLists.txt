@@ -102,6 +102,13 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
             add_test(NAME cli_rejects_unknown_field COMMAND aiverse_sim run
                      "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/unknown_field.json")
             set_tests_properties(cli_rejects_unknown_field PROPERTIES WILL_FAIL TRUE)
+            if(AIVERSE_ROOT)
+                add_executable(scenario_adapter_tests tests/scenario_adapters.cpp
+                    "${AIVERSE_ROOT}/engine/data/Json.cpp" "${AIVERSE_ROOT}/engine/core/Fixed.cpp")
+                target_include_directories(scenario_adapter_tests PRIVATE "${AIVERSE_ROOT}")
+                target_link_libraries(scenario_adapter_tests PRIVATE Aiverse::SimulationScenario)
+                add_test(NAME scenario_adapters COMMAND scenario_adapter_tests)
+            endif()
         endif()
     endif()
 endif()
