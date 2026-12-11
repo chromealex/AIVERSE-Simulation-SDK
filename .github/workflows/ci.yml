@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            cxx: g++
+            flags: -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-sanitize-recover=all
+          - os: ubuntu-latest
+            cxx: clang++
+            flags: -Wall -Wextra -Wpedantic -Werror
+          - os: macos-latest
+            cxx: clang++
+            flags: -Wall -Wextra -Wpedantic -Werror
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Classroom models without the engine bridge
+        run: |
+          cmake -S . -B build-lite -DAIVERSE_SIMULATION_WITH_PROCESS=OFF -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          cmake --build build-lite --parallel
+          ctest --test-dir build-lite --output-on-failure
