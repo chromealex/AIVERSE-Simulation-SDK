@@ -27,12 +27,21 @@ const host = `<!DOCTYPE html><html><body style="margin:0;background:#111a27">
 <script>
 window.log = [];
 const storage = new Map();
+const opWaiters = new Map();
+let opSeq = 0;
+window.callOp = (name, args) => new Promise((resolve, reject) => {
+  const { frame, token } = window.bgFrame;
+  const call = ++opSeq;
+  opWaiters.set(call, { resolve, reject });
+  frame.contentWindow.postMessage({ type: 'aiverse-plugin-op', token, call, name, args }, '*');
+});
 function open(parent, mode, extra) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.style.cssText = 'border:0;width:100%;height:100%';
   frame.srcdoc = window.BOOT;
   const token = 't' + Math.random();
+  if (mode === 'background') window.bgFrame = { frame, token };
   addEventListener('message', e => {
     const m = e.data;
     if (e.source !== frame.contentWindow || !m || m.token !== token) return;
@@ -42,6 +51,11 @@ function open(parent, mode, extra) {
       let result = null, error;
       const a = m.args || {};
       if (m.op === 'window.register') { window.log.push('window.register:' + a.window); result = 1; }
+      else if (m.op === 'op.register') { window.log.push('op.register:' + a.name); result = 2; }
+      else if (m.op === 'op.result') {
+        const w = opWaiters.get(a.call); opWaiters.delete(a.call);
+        if (w) ('error' in a) ? w.resolve({ error: a.error }) : w.resolve({ result: a.result });
+      }
       else if (m.op === 'storage.get') result = storage.has(a.key) ? storage.get(a.key) : null;
       else if (m.op === 'storage.set') storage.set(a.key, a.value);
       else if (m.op === 'storage.remove') storage.delete(a.key);
@@ -71,6 +85,20 @@ try {
     const log = await page.evaluate(() => window.log);
     check(log.includes('window.register:scenarios'), `${locale}: activate registers the scenarios window`);
     check(log.includes('background:ready') && log.includes('window:ready'), `${locale}: both frames ready (${log.join(', ')})`);
+    for (const op of manifest.contributes.ops)
+      check(log.includes('op.register:' + op.name), `${locale}: activate registers op ${op.name}`);
+    const opRun = await page.evaluate(s => window.callOp('simulation_sdk_run', { scenario: JSON.parse(s), seed: 1 }),
+      readFileSync(join(examples, 'baseline.json'), 'utf8'));
+    check(JSON.stringify(opRun.result) === JSON.stringify(expectedRun), `${locale}: op simulation_sdk_run equals CLI report`);
+    const opCompare = await page.evaluate(([a, b]) => window.callOp('simulation_sdk_compare', { baseline: a, variant: b, repeats: 20, seed: 1 }),
+      [readFileSync(join(examples, 'baseline.json'), 'utf8'), readFileSync(join(examples, 'extra_counter.json'), 'utf8')]);
+    check(JSON.stringify(opCompare.result) === JSON.stringify(expectedCompare), `${locale}: op simulation_sdk_compare equals CLI report`);
+    const opExamples = await page.evaluate(() => window.callOp('simulation_sdk_examples', {}));
+    check(opExamples.result && Object.keys(opExamples.result).length >= 3, `${locale}: op simulation_sdk_examples lists ${Object.keys(opExamples.result || {}).join(', ')}`);
+    const opBad = await page.evaluate(() => window.callOp('simulation_sdk_run', { scenario: { horizonMs: 1, pools: [], jobs: [], extra: 1 } }));
+    check(typeof opBad.error === 'string' && opBad.error.length > 0, `${locale}: op rejects an invalid scenario (${opBad.error})`);
+    const opBadSeed = await page.evaluate(() => window.callOp('simulation_sdk_run', { scenario: '{}', seed: -1 }));
+    check(/seed/.test(opBadSeed.error || ''), `${locale}: op rejects a bad seed`);
     const frame = page.frameLocator('#win iframe');
     const sandboxed = await page.evaluate(() => document.querySelector('#win iframe').getAttribute('sandbox'));
     check(sandboxed === 'allow-scripts', `${locale}: frame is sandboxed allow-scripts`);

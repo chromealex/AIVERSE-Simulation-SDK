@@ -7,14 +7,104 @@
   "trust": "sandboxed",
   "permissions": [],
   "requires": {},
-  "entry": {"ui": "main.js"},
+  "entry": {
+    "ui": "main.js"
+  },
   "contributes": {
     "windows": [
       {
         "id": "scenarios",
         "title": "Scenarios",
-        "titles": {"ru": "Сценарии", "de": "Szenarien", "es": "Escenarios", "fr": "Scénarios",
-                   "pt-BR": "Cenários", "ja": "シナリオ", "ko": "시나리오", "zh-CN": "场景"}
+        "titles": {
+          "ru": "Сценарии",
+          "de": "Szenarien",
+          "es": "Escenarios",
+          "fr": "Scénarios",
+          "pt-BR": "Cenários",
+          "ja": "シナリオ",
+          "ko": "시나리오",
+          "zh-CN": "场景"
+        }
+      }
+    ],
+    "ops": [
+      {
+        "name": "simulation_sdk_run",
+        "description": "Run one process scenario (schema 1) on the AIVERSE engine solver and return the report: completed, queued, inService, meanObservedWaitMs, per-pool utilization and max queue, per-priority groups. Same numbers as `aiverse-sim run`. Synthetic results, not forecasts.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "description": "Scenario schema 1 as a JSON object (or its JSON text): horizonMs, pools [{id, capacity, calendar?}], jobs [{id, arrivalMs, priority?, steps [{pool, durationMs, jitterMs?}]}]. Unknown fields are rejected.",
+              "type": [
+                "object",
+                "string"
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647,
+              "default": 1,
+              "description": "Random seed for duration jitter."
+            }
+          },
+          "required": [
+            "scenario"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "simulation_sdk_compare",
+        "description": "Compare a baseline and a variant scenario over paired runs (same seeds) and return meanWaitDeltaMs (variant minus baseline), p05/p95 of the delta, meanCompletedDelta, per-run waits and sample reports. Same numbers as `aiverse-sim compare`.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "baseline": {
+              "description": "Scenario schema 1 as a JSON object (or its JSON text): horizonMs, pools [{id, capacity, calendar?}], jobs [{id, arrivalMs, priority?, steps [{pool, durationMs, jitterMs?}]}]. Unknown fields are rejected.",
+              "type": [
+                "object",
+                "string"
+              ]
+            },
+            "variant": {
+              "description": "Scenario schema 1 as a JSON object (or its JSON text): horizonMs, pools [{id, capacity, calendar?}], jobs [{id, arrivalMs, priority?, steps [{pool, durationMs, jitterMs?}]}]. Unknown fields are rejected.",
+              "type": [
+                "object",
+                "string"
+              ]
+            },
+            "repeats": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "description": "Paired runs."
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647,
+              "default": 1,
+              "description": "Random seed for duration jitter."
+            }
+          },
+          "required": [
+            "baseline",
+            "variant"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "simulation_sdk_examples",
+        "description": "Return the example scenarios bundled with the plugin as {fileName: scenario object}: help_desk.json, baseline.json, extra_counter.json. Use them as templates for simulation_sdk_run and simulation_sdk_compare.",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
       }
     ]
   }

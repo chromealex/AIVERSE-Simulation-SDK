@@ -98,8 +98,34 @@ function simulator() {
   return simPromise;
 }
 
+// Operations agents call as MCP tools while the plugin runs in Studio (contributes.ops in plugin.json).
+const scenarioText = (value, field) => {
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object') return JSON.stringify(value);
+  throw new Error(field + ' must be a scenario object or its JSON text');
+};
+const intArg = (value, fallback, min, max, field) => {
+  if (value === undefined || value === null) return fallback;
+  if (!Number.isInteger(value) || value < min || value > max) throw new Error(`${field} must be an integer ${min}..${max}`);
+  return value;
+};
+async function report(call) {
+  const sim = await simulator();
+  const text = call(sim);
+  if (!sim.ok()) throw new Error(text);
+  return JSON.parse(text);
+}
+export const OPS = {
+  simulation_sdk_run: args => report(sim => sim.run(scenarioText(args.scenario, 'scenario'),
+    intArg(args.seed, 1, 0, 2147483647, 'seed'))),
+  simulation_sdk_compare: args => report(sim => sim.compare(scenarioText(args.baseline, 'baseline'),
+    scenarioText(args.variant, 'variant'), intArg(args.repeats, 20, 1, 100, 'repeats'), intArg(args.seed, 1, 0, 2147483647, 'seed'))),
+  simulation_sdk_examples: async () => Object.fromEntries(Object.entries(EXAMPLES).map(([name, text]) => [name, JSON.parse(text)])),
+};
+
 export async function activate(studio) {
   await studio.windows.register('scenarios');
+  for (const [name, handler] of Object.entries(OPS)) await studio.ops.register(name, handler);
 }
 
 export async function mount(window, element, studio) {

@@ -31,6 +31,12 @@ def check(m, cmake_version):
     need("files" not in m, "files are added by the package step")
     windows = (m.get("contributes") or {}).get("windows") or []
     need(len(windows) == 1 and set(windows[0].get("titles", {})) == LANGS, "one window with titles in 8 languages")
+    ops = (m.get("contributes") or {}).get("ops") or []
+    names = [op.get("name") for op in ops]
+    need(names == ["simulation_sdk_run", "simulation_sdk_compare", "simulation_sdk_examples"], "ops: run, compare, examples")
+    need(all(isinstance(op.get("description"), str) and 0 < len(op["description"]) <= 1024
+             and isinstance(op.get("schema"), dict) and op["schema"].get("type") == "object" for op in ops),
+         "each op has a description (<= 1024 chars) and an object schema")
     return errors
 
 
