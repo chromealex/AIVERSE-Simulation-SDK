@@ -3,7 +3,7 @@
   "id": "simulation-sdk",
   "version": "0.3.0",
   "title": "Simulation SDK",
-  "studio": ">=4.1.0 <5.0.0",
+  "studio": ">=4.0.0 <5.0.0",
   "trust": "sandboxed",
   "permissions": [],
   "requires": {},

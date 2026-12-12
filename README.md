@@ -22,12 +22,10 @@ SDK family. It has two layers:
   in place and build offline, or `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` to build
   only the classroom models.
 
-A Studio plugin for AIVERSE Studio 4.1 is in development: a sandboxed
-**Scenarios** window that runs the same solver in WebAssembly. Its source
-manifest is [studio/plugin.json](studio/plugin.json) (`aiverse-studio-plugin-1`,
-Studio `>=4.1.0 <5.0.0`); `tools/check_plugin_manifest.py` validates it. Until
-the plugin ships, the [catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
-offers the source archive.
+The Simulation SDK is also an AIVERSE Studio plugin (Studio 4.0 or newer): install
+**Simulation SDK** from the [catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) to get
+the sandboxed **Scenarios** window and the MCP tools `simulation_sdk_run`, `simulation_sdk_compare` and
+`simulation_sdk_examples`. They run the same solver in WebAssembly. See [docs/studio-plugin.md](docs/studio-plugin.md).
 
 ## Run locally
 

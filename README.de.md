@@ -22,13 +22,10 @@ AIVERSE-SDK-Familie gemeinsam nutzt. Er hat zwei Ebenen:
   einen AIVERSE-Checkout, um sie direkt und offline zu nutzen, oder
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`, um nur die Lernmodelle zu bauen.
 
-Ein Plugin für AIVERSE Studio 4.1 ist in Entwicklung: ein sandboxed Fenster
-**Szenarien**, das denselben Solver in WebAssembly ausführt. Sein
-Quellmanifest ist [studio/plugin.json](studio/plugin.json)
-(`aiverse-studio-plugin-1`, Studio `>=4.1.0 <5.0.0`);
-`tools/check_plugin_manifest.py` prüft es. Bis das Plugin erscheint, bietet der
-[Katalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) das
-Quellarchiv an.
+Das Simulation SDK ist auch ein Plugin für AIVERSE Studio (Studio 4.0 oder neuer): Installieren Sie
+**Simulation SDK** aus dem [Katalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins), um das
+sandboxed Fenster **Szenarien** und die MCP-Werkzeuge `simulation_sdk_run`, `simulation_sdk_compare` und
+`simulation_sdk_examples` zu erhalten. Sie nutzen denselben Solver in WebAssembly. Siehe [docs/studio-plugin.md](docs/studio-plugin.md).
 
 ## Lokal ausführen
 

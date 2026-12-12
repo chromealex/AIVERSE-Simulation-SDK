@@ -24,13 +24,10 @@ compartido por la familia de SDK de AIVERSE. Tiene dos capas:
   sin red, o `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` para compilar solo los
   modelos didácticos.
 
-Está en desarrollo un plugin para AIVERSE Studio 4.1: una ventana
-**Escenarios** en sandbox que ejecuta el mismo solver en WebAssembly. Su
-manifiesto fuente es [studio/plugin.json](studio/plugin.json)
-(`aiverse-studio-plugin-1`, Studio `>=4.1.0 <5.0.0`);
-`tools/check_plugin_manifest.py` lo valida. Hasta que salga el plugin, el
-[catálogo](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
-ofrece el archivo de código fuente.
+Simulation SDK también es un plugin de AIVERSE Studio (Studio 4.0 o posterior): instala
+**Simulation SDK** desde el [catálogo](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) para tener
+la ventana **Escenarios** en sandbox y las herramientas MCP `simulation_sdk_run`, `simulation_sdk_compare` y
+`simulation_sdk_examples`. Ejecutan el mismo solver en WebAssembly. Consulta [docs/studio-plugin.md](docs/studio-plugin.md).
 
 ## Ejecutar en local
 

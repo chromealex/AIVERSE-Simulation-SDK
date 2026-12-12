@@ -22,13 +22,11 @@
   ヘッダーを使ってオフラインでビルドでき、
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` にすると学習用モデルだけをビルドします。
 
-AIVERSE Studio 4.1 向けのプラグインを開発中です。同じソルバーを WebAssembly で
-実行する、サンドボックス化された **シナリオ** ウィンドウです。ソース
-マニフェストは [studio/plugin.json](studio/plugin.json)
-（`aiverse-studio-plugin-1`、Studio `>=4.1.0 <5.0.0`）で、
-`tools/check_plugin_manifest.py` が検証します。プラグインの公開までは、
-[カタログ](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
-でソースアーカイブを提供しています。
+Simulation SDK は AIVERSE Studio のプラグインでもあります（Studio 4.0 以降）。
+[カタログ](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) から **Simulation SDK** を
+インストールすると、サンドボックス化された **シナリオ** ウィンドウと MCP ツール `simulation_sdk_run`、
+`simulation_sdk_compare`、`simulation_sdk_examples` が使えます。同じソルバーを WebAssembly で実行します。
+詳しくは [docs/studio-plugin.md](docs/studio-plugin.md) を参照してください。
 
 ## ローカルで実行する
 

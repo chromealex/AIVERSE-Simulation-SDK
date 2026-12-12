@@ -1,6 +1,6 @@
 # Studio plugin
 
-The Simulation SDK ships as a sandboxed AIVERSE Studio plugin (`aiverse-studio-plugin-1`, Studio `>=4.1.0 <5.0.0`)
+The Simulation SDK ships as a sandboxed AIVERSE Studio plugin (`aiverse-studio-plugin-1`, Studio `>=4.0.0 <5.0.0`)
 that adds the **Scenarios** window: edit a baseline and a variant scenario (schema 1), run the baseline, compare the
 two over paired runs, see the mean wait change with its p05…p95 range and the wait of every paired run, and copy the
 report. The numbers come from the same engine solver as `aiverse-sim` ([WebAssembly module](wasm.md)).
