@@ -36,3 +36,22 @@ jobs:
           cmake -S . -B build-lite -DAIVERSE_SIMULATION_WITH_PROCESS=OFF -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
           cmake --build build-lite --parallel
           ctest --test-dir build-lite --output-on-failure
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with: { version: 6.0.13 }
+      - name: Native CLI
+        run: |
+          cmake -S . -B build-native -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-native --target aiverse_sim --parallel
+      - name: WebAssembly module
+        run: |
+          emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-wasm --target aiverse_sim_wasm --parallel
+      - name: Native and WebAssembly reports are identical
+        run: >
+          node wasm/parity.mjs build-wasm/aiverse_sim_wasm.mjs build-native/aiverse-sim
+          examples/scenarios tests/data/unknown_field.json

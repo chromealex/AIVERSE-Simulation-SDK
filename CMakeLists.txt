@@ -46,6 +46,20 @@ if(AIVERSE_SIMULATION_WITH_PROCESS)
     add_executable(aiverse_sim tools/aiverse_sim.cpp)
     set_target_properties(aiverse_sim PROPERTIES OUTPUT_NAME aiverse-sim)
     target_link_libraries(aiverse_sim PRIVATE aiverse_simulation_scenario)
+
+    # WebAssembly module for the Studio plugin (stage Q1): same headers, same solver, ES module output.
+    if(EMSCRIPTEN)
+        add_executable(aiverse_sim_wasm wasm/aiverse_sim_wasm.cpp)
+        target_link_libraries(aiverse_sim_wasm PRIVATE aiverse_simulation_scenario)
+        target_compile_definitions(aiverse_sim_wasm PRIVATE AIVERSE_SIMULATION_VERSION="${PROJECT_VERSION}")
+        target_compile_options(aiverse_sim_wasm PRIVATE -fwasm-exceptions)
+        target_link_options(aiverse_sim_wasm PRIVATE -fwasm-exceptions
+            -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createAiverseSim
+            -sENVIRONMENT=web,worker,node -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0
+            "-sEXPORTED_FUNCTIONS=[_aiverse_sim_run,_aiverse_sim_compare,_aiverse_sim_ok,_aiverse_sim_version]"
+            "-sEXPORTED_RUNTIME_METHODS=[cwrap,ccall,UTF8ToString]")
+        set_target_properties(aiverse_sim_wasm PROPERTIES OUTPUT_NAME aiverse_sim_wasm SUFFIX ".mjs")
+    endif()
 endif()
 
 install(TARGETS aiverse_simulation EXPORT AiverseSimulationTargets)
