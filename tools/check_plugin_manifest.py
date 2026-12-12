@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Checks studio/plugin.json, the source manifest of the Simulation SDK Studio plugin.
+
+The package step (stage Q4) adds "files" with SHA-256 values; everything else is fixed here.
+Rules follow the AIVERSE Studio plugin format aiverse-studio-plugin-1."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RANGE = re.compile(r"(>=|>|<=|<|=)\d+\.\d+\.\d+")
+LANGS = {"ru", "de", "es", "fr", "pt-BR", "ja", "ko", "zh-CN"}
+
+
+def check(m, cmake_version):
+    errors = []
+    def need(ok, what):
+        if not ok:
+            errors.append(what)
+    need(m.get("abi") == "aiverse-studio-plugin-1", "abi")
+    need(m.get("id") == "simulation-sdk", "id")
+    need(re.fullmatch(r"\d+\.\d+\.\d+", str(m.get("version"))) is not None, "version")
+    need(m.get("version") == cmake_version, "version must match CMakeLists.txt project version")
+    studio = m.get("studio", "")
+    need(isinstance(studio, str) and studio.split() and all(RANGE.fullmatch(p) for p in studio.split()), "studio range")
+    need(studio == ">=4.1.0 <5.0.0", "studio range must be >=4.1.0 <5.0.0")
+    need(m.get("trust") == "sandboxed", "trust must be sandboxed (no native module)")
+    entry = m.get("entry") or {}
+    need(entry.get("ui") and "native" not in entry, "entry: ui only")
+    need("files" not in m, "files are added by the package step")
+    windows = (m.get("contributes") or {}).get("windows") or []
+    need(len(windows) == 1 and set(windows[0].get("titles", {})) == LANGS, "one window with titles in 8 languages")
+    return errors
+
+
+def main():
+    manifest = json.loads((ROOT / "studio" / "plugin.json").read_text(encoding="utf-8"))
+    cmake = (ROOT / "CMakeLists.txt").read_text(encoding="utf-8")
+    version = re.search(r"project\(\s*AiverseSimulation\s+VERSION\s+(\d+\.\d+\.\d+)", cmake)
+    errors = check(manifest, version.group(1) if version else None)
+    for e in errors:
+        print("plugin manifest:", e)
+    print("plugin manifest:", "ok" if not errors else f"{len(errors)} error(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/chromealex/AIVERSE",
-  "revision": "a551129bf637c06b4e1d5edad6b9419cd51ce4b8",
+  "revision": "694d6a93990238e842edd5fb630b748a2dc56f02",
   "library": "AIVERSE::lib_process_simulation",
   "headers": [
     { "path": "libraries/include/aiverselib/algorithms/Random.h", "sha256": "bef6c15c296959b312b49cf0d2bb6b8fec7e735dd4b490164c3eec1f1d9bf12f" },

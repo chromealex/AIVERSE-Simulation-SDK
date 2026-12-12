@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(AiverseSimulation VERSION 0.2.0 LANGUAGES CXX)
+project(AiverseSimulation VERSION 0.3.0 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -83,6 +83,11 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
         add_executable(aisle_tests tests/aisle_load.cpp)
         target_link_libraries(aisle_tests PRIVATE Aiverse::Simulation)
         add_test(NAME aisle_load COMMAND aisle_tests "${CMAKE_CURRENT_SOURCE_DIR}/examples/aisle_load.csv")
+        find_package(Python3 COMPONENTS Interpreter QUIET)
+        if(Python3_Interpreter_FOUND)
+            add_test(NAME plugin_manifest
+                     COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_plugin_manifest.py")
+        endif()
         if(AIVERSE_SIMULATION_WITH_PROCESS)
             add_executable(process_bridge_tests tests/process_bridge.cpp)
             target_link_libraries(process_bridge_tests PRIVATE Aiverse::SimulationProcess)

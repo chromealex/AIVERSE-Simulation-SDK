@@ -1,0 +1,21 @@
+{
+  "abi": "aiverse-studio-plugin-1",
+  "id": "simulation-sdk",
+  "version": "0.3.0",
+  "title": "Simulation SDK",
+  "studio": ">=4.1.0 <5.0.0",
+  "trust": "sandboxed",
+  "permissions": ["project.read"],
+  "requires": {},
+  "entry": {"ui": "main.js", "style": "main.css"},
+  "contributes": {
+    "windows": [
+      {
+        "id": "scenarios",
+        "title": "Scenarios",
+        "titles": {"ru": "Сценарии", "de": "Szenarien", "es": "Escenarios", "fr": "Scénarios",
+                   "pt-BR": "Cenários", "ja": "シナリオ", "ko": "시나리오", "zh-CN": "场景"}
+      }
+    ]
+  }
+}

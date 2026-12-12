@@ -3,6 +3,8 @@
   <img src="docs/brand/on-light.svg" width="540" alt="Simulation SDK for AIVERSE ENGINE">
 </picture>
 
+**English** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
 # AIVERSE Simulation SDK
 
 A C++20 toolkit for queueing and process experiments, shared by the AIVERSE
@@ -20,7 +22,12 @@ SDK family. It has two layers:
   in place and build offline, or `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` to build
   only the classroom models.
 
-There is no native AIVERSE Studio integration in this repository yet.
+A Studio plugin for AIVERSE Studio 4.1 is in development: a sandboxed
+**Scenarios** window that runs the same solver in WebAssembly. Its source
+manifest is [studio/plugin.json](studio/plugin.json) (`aiverse-studio-plugin-1`,
+Studio `>=4.1.0 <5.0.0`); `tools/check_plugin_manifest.py` validates it. Until
+the plugin ships, the [catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+offers the source archive.
 
 ## Run locally
 
@@ -113,7 +120,7 @@ will change before rerunning the example.
 
 Link the header-only target `Aiverse::Simulation` with CMake's
 `add_subdirectory`, or install the project and use
-`find_package(AiverseSimulation 0.2)`, then include
+`find_package(AiverseSimulation 0.3)`, then include
 `<aiverse/simulation/campus.hpp>`.
 The function `aiverse::simulation::campus::simulate` takes a span of visits.
 Each visit specifies arrival and service duration in whole minutes from opening.
