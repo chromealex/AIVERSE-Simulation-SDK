@@ -47,11 +47,21 @@ jobs:
         run: |
           cmake -S . -B build-native -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
           cmake --build build-native --target aiverse_sim --parallel
-      - name: WebAssembly module
+      - name: WebAssembly modules
         run: |
           emcmake cmake -S . -B build-wasm -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
-          cmake --build build-wasm --target aiverse_sim_wasm --parallel
+          cmake --build build-wasm --target aiverse_sim_wasm aiverse_sim_plugin_wasm --parallel
       - name: Native and WebAssembly reports are identical
         run: >
           node wasm/parity.mjs build-wasm/aiverse_sim_wasm.mjs build-native/aiverse-sim
           examples/scenarios tests/data/unknown_field.json
+      - name: Studio plugin package
+        run: node studio/build.mjs build-wasm/aiverse_sim_plugin_wasm.mjs build-plugin
+      - name: Plugin inside Studio's sandbox frame
+        run: |
+          mkdir -p aiverse/apps/studio-web/src
+          curl -fsSL https://raw.githubusercontent.com/chromealex/AIVERSE/main/apps/studio-web/src/pluginSandbox.ts \
+            -o aiverse/apps/studio-web/src/pluginSandbox.ts
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+          node studio/test/sandbox.mjs build-plugin aiverse build-native/aiverse-sim

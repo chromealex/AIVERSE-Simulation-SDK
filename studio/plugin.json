@@ -5,9 +5,9 @@
   "title": "Simulation SDK",
   "studio": ">=4.1.0 <5.0.0",
   "trust": "sandboxed",
-  "permissions": ["project.read"],
+  "permissions": [],
   "requires": {},
-  "entry": {"ui": "main.js", "style": "main.css"},
+  "entry": {"ui": "main.js"},
   "contributes": {
     "windows": [
       {

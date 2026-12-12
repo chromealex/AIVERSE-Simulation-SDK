@@ -27,7 +27,7 @@ def check(m, cmake_version):
     need(studio == ">=4.1.0 <5.0.0", "studio range must be >=4.1.0 <5.0.0")
     need(m.get("trust") == "sandboxed", "trust must be sandboxed (no native module)")
     entry = m.get("entry") or {}
-    need(entry.get("ui") and "native" not in entry, "entry: ui only")
+    need(set(entry) == {"ui"} and entry["ui"] == "main.js", "entry: ui main.js only (a sandboxed frame gets one module)")
     need("files" not in m, "files are added by the package step")
     windows = (m.get("contributes") or {}).get("windows") or []
     need(len(windows) == 1 and set(windows[0].get("titles", {})) == LANGS, "one window with titles in 8 languages")

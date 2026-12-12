@@ -47,18 +47,24 @@ if(AIVERSE_SIMULATION_WITH_PROCESS)
     set_target_properties(aiverse_sim PROPERTIES OUTPUT_NAME aiverse-sim)
     target_link_libraries(aiverse_sim PRIVATE aiverse_simulation_scenario)
 
-    # WebAssembly module for the Studio plugin (stage Q1): same headers, same solver, ES module output.
+    # WebAssembly for the Studio plugin (stages Q1-Q2): same headers, same solver, ES module output.
+    # aiverse_sim_wasm: .mjs + .wasm for Node and pages; aiverse_sim_plugin_wasm: one self-contained .mjs
+    # (wasm embedded) that studio/build.mjs bundles into the sandboxed plugin entry.
     if(EMSCRIPTEN)
-        add_executable(aiverse_sim_wasm wasm/aiverse_sim_wasm.cpp)
-        target_link_libraries(aiverse_sim_wasm PRIVATE aiverse_simulation_scenario)
-        target_compile_definitions(aiverse_sim_wasm PRIVATE AIVERSE_SIMULATION_VERSION="${PROJECT_VERSION}")
-        target_compile_options(aiverse_sim_wasm PRIVATE -fwasm-exceptions)
-        target_link_options(aiverse_sim_wasm PRIVATE -fwasm-exceptions
-            -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createAiverseSim
-            -sENVIRONMENT=web,worker,node -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0
-            "-sEXPORTED_FUNCTIONS=[_aiverse_sim_run,_aiverse_sim_compare,_aiverse_sim_ok,_aiverse_sim_version]"
-            "-sEXPORTED_RUNTIME_METHODS=[cwrap,ccall,UTF8ToString]")
-        set_target_properties(aiverse_sim_wasm PROPERTIES OUTPUT_NAME aiverse_sim_wasm SUFFIX ".mjs")
+        foreach(variant aiverse_sim_wasm aiverse_sim_plugin_wasm)
+            add_executable(${variant} wasm/aiverse_sim_wasm.cpp)
+            target_link_libraries(${variant} PRIVATE aiverse_simulation_scenario)
+            target_compile_definitions(${variant} PRIVATE AIVERSE_SIMULATION_VERSION="${PROJECT_VERSION}")
+            target_compile_options(${variant} PRIVATE -fwasm-exceptions)
+            target_link_options(${variant} PRIVATE -fwasm-exceptions
+                -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createAiverseSim
+                -sALLOW_MEMORY_GROWTH=1 -sFILESYSTEM=0
+                "-sEXPORTED_FUNCTIONS=[_aiverse_sim_run,_aiverse_sim_compare,_aiverse_sim_ok,_aiverse_sim_version]"
+                "-sEXPORTED_RUNTIME_METHODS=[cwrap,ccall,UTF8ToString]")
+            set_target_properties(${variant} PROPERTIES OUTPUT_NAME ${variant} SUFFIX ".mjs")
+        endforeach()
+        target_link_options(aiverse_sim_wasm PRIVATE -sENVIRONMENT=web,worker,node)
+        target_link_options(aiverse_sim_plugin_wasm PRIVATE -sENVIRONMENT=web -sSINGLE_FILE=1)
     endif()
 endif()
 
