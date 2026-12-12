@@ -13,6 +13,10 @@ cmake --build build-wasm --target aiverse_sim_plugin_wasm
 node studio/build.mjs build-wasm/aiverse_sim_plugin_wasm.mjs build-plugin
 ```
 
+`python3 tools/package_plugin.py build-plugin SimulationSDK-<version>-studio.zip` packs it for the catalog
+(`simulation-sdk/plugin.json` + files, fixed timestamps, prints size and SHA-256; catalog target
+`aiverse-studio-plugin-1`). The AIVERSE Studio plugin manager installs that ZIP from a catalog entry.
+
 `build-plugin/` then holds `plugin.json` ([studio/plugin.json](../studio/plugin.json) plus file hashes) and
 `main.js`. A sandboxed frame receives exactly one ES module, so `main.js` contains the single-file WebAssembly module,
 the [example scenarios](../examples/scenarios) and [studio/ui.js](../studio/ui.js). Edit `ui.js`, never `main.js`.

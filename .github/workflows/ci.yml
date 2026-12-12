@@ -56,7 +56,11 @@ jobs:
           node wasm/parity.mjs build-wasm/aiverse_sim_wasm.mjs build-native/aiverse-sim
           examples/scenarios tests/data/unknown_field.json
       - name: Studio plugin package
-        run: node studio/build.mjs build-wasm/aiverse_sim_plugin_wasm.mjs build-plugin
+        run: |
+          node studio/build.mjs build-wasm/aiverse_sim_plugin_wasm.mjs build-plugin
+          python3 tools/package_plugin.py build-plugin SimulationSDK-studio.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: SimulationSDK-studio, path: SimulationSDK-studio.zip }
       - name: Plugin inside Studio's sandbox frame
         run: |
           mkdir -p aiverse/apps/studio-web/src
