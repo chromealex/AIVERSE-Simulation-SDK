@@ -1,11 +1,12 @@
 {
   "repository": "https://github.com/chromealex/AIVERSE",
-  "revision": "694d6a93990238e842edd5fb630b748a2dc56f02",
+  "revision": "495dbfe4dd8d4ae04293af1b374c5b15f53b43a4",
   "library": "AIVERSE::lib_process_simulation",
   "headers": [
-    { "path": "libraries/include/aiverselib/algorithms/Random.h", "sha256": "bef6c15c296959b312b49cf0d2bb6b8fec7e735dd4b490164c3eec1f1d9bf12f" },
+    { "path": "libraries/include/aiverselib/algorithms/Random.h", "sha256": "743ba4729797010909f438add0456ca056ff9998ab980c19ef15ccd95b258aa3" },
     { "path": "libraries/include/aiverselib/process/ProcessSimulation.h", "sha256": "09b58e4b8f9c1e391682ceafe9c85c8aed7b53a708df68ce7ebe6d007aa8e94a" },
     { "path": "libraries/include/aiverselib/process/ProcessOptimizer.h", "sha256": "0a8f14f630c52b91bb05373b7719ef4065b6f05eae301f734add0fdef55463b6" },
-    { "path": "libraries/include/aiverselib/process/ProcessValidation.h", "sha256": "2114b209a61945c96a76f7e053f35dd1733e9bfe253e5b9c0c976e6828ceb0ed" }
+    { "path": "libraries/include/aiverselib/process/ProcessValidation.h", "sha256": "2114b209a61945c96a76f7e053f35dd1733e9bfe253e5b9c0c976e6828ceb0ed" },
+    { "path": "engine/core/HashPrimitives.h", "sha256": "543294d568b7e3201261afb0248152185cab6e702bfe3f23863d7e0aed79a3ec" }
   ]
 }
