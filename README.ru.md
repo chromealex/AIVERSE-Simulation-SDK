@@ -10,8 +10,8 @@
 Набор инструментов на C++20 для экспериментов с очередями и процессами, общий для
 семейства SDK AIVERSE. В нём два слоя:
 
-- **Учебные модели** (`Aiverse::Simulation`): только заголовки и стандартная
-  библиотека. Сравните два плана персонала на складе по агрегированным
+- **Учебные модели** ([`Aiverse::Simulation`](docs/ecs-scenarios.md)): заголовочная библиотека с ECS AIVERSE.
+  Состояние каждой стойки и каждого прохода хранится на сущности в мире движка. Сравните два плана персонала на складе по агрегированным
   количествам заявок или изучите одну стойку помощи в университете.
 - **Сценарии процессов** (`Aiverse::SimulationScenario`, `aiverse-sim`): формат
   сценариев JSON и утилита командной строки поверх дискретно-событийного
@@ -22,7 +22,7 @@
   брать их на месте и собирать без сети, или задайте
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`, чтобы собрать только учебные модели.
 
-Simulation SDK — ещё и плагин AIVERSE Studio (Studio 4.0 или новее): установите
+Simulation SDK — ещё и плагин AIVERSE Studio (Studio 4.x и 5.x): установите
 **Simulation SDK** из [каталога](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins), чтобы получить
 окно **«Сценарии»** в песочнице и MCP-инструменты `simulation_sdk_run`, `simulation_sdk_compare` и
 `simulation_sdk_examples`. Они запускают тот же солвер в WebAssembly. Подробнее: [docs/studio-plugin.md](docs/studio-plugin.md).

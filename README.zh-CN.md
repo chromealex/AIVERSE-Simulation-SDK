@@ -9,7 +9,7 @@
 
 用于排队与流程实验的 C++20 工具包，由 AIVERSE SDK 系列共享。它分为两层：
 
-- **教学模型**（`Aiverse::Simulation`）：仅头文件，只依赖标准库。可以用汇总的
+- **教学模型**（[`Aiverse::Simulation`](docs/ecs-scenarios.md)）：使用 AIVERSE ECS 的纯头文件库。引擎世界保存每个服务台和每条通道的状态。可以用汇总的
   请求数量比较仓库的两种人员方案，或研究一个大学服务台。
 - **流程场景**（`Aiverse::SimulationScenario`、`aiverse-sim`）：基于 AIVERSE
   引擎离散事件求解器 `aiverse::lib::process`（资源池、产能日历、优先级、配对
@@ -18,7 +18,7 @@
   AIVERSE 的检出目录即可就地使用并离线构建；设置
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` 则只构建教学模型。
 
-Simulation SDK 也是 AIVERSE Studio 插件（Studio 4.0 或更高版本）：从
+Simulation SDK 也是 AIVERSE Studio 插件（Studio 4.x 和 5.x）：从
 [目录](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)安装 **Simulation SDK**，即可使用沙箱中的
 **场景**窗口以及 MCP 工具 `simulation_sdk_run`、`simulation_sdk_compare` 和 `simulation_sdk_examples`。它们用
 WebAssembly 运行同一个求解器。详见 [docs/studio-plugin.md](docs/studio-plugin.md)。

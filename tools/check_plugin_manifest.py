@@ -24,7 +24,8 @@ def check(m, cmake_version):
     need(m.get("version") == cmake_version, "version must match CMakeLists.txt project version")
     studio = m.get("studio", "")
     need(isinstance(studio, str) and studio.split() and all(RANGE.fullmatch(p) for p in studio.split()), "studio range")
-    need(studio == ">=4.0.0 <5.0.0", "studio range must be >=4.0.0 <5.0.0")
+    need(studio == ">=4.0.0 <6.0.0", "Studio release range must cover 4.x and 5.x only")
+    need(m.get("minApiVersion") == "5.0", "shared Studio API must start at 5.0")
     need(m.get("trust") == "sandboxed", "trust must be sandboxed (no native module)")
     entry = m.get("entry") or {}
     need(set(entry) == {"ui"} and entry["ui"] == "main.js", "entry: ui main.js only (a sandboxed frame gets one module)")

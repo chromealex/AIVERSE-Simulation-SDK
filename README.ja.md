@@ -10,8 +10,8 @@
 待ち行列とプロセスの実験のための C++20 ツールキットで、AIVERSE SDK ファミリーで
 共有されています。2 つの層があります。
 
-- **学習用モデル**（`Aiverse::Simulation`）：ヘッダーオンリーで、標準ライブラリ
-  のみを使います。倉庫の 2 つの人員計画を集計されたリクエスト数で比較したり、
+- **学習用モデル**（[`Aiverse::Simulation`](docs/ecs-scenarios.md)）：AIVERSE ECS を使うヘッダーのみのライブラリです。
+  各窓口と各通路の状態をエンジンのワールドに保存します。倉庫の 2 つの人員計画を集計されたリクエスト数で比較したり、
   大学のヘルプデスク 1 か所を調べたりできます。
 - **プロセスシナリオ**（`Aiverse::SimulationScenario`、`aiverse-sim`）：AIVERSE
   エンジンの離散事象ソルバー `aiverse::lib::process`（リソースプール、容量
@@ -22,7 +22,7 @@
   ヘッダーを使ってオフラインでビルドでき、
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` にすると学習用モデルだけをビルドします。
 
-Simulation SDK は AIVERSE Studio のプラグインでもあります（Studio 4.0 以降）。
+Simulation SDK は AIVERSE Studio のプラグインでもあります（Studio 4.x と 5.x）。
 [カタログ](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) から **Simulation SDK** を
 インストールすると、サンドボックス化された **シナリオ** ウィンドウと MCP ツール `simulation_sdk_run`、
 `simulation_sdk_compare`、`simulation_sdk_examples` が使えます。同じソルバーを WebAssembly で実行します。

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(AiverseSimulation VERSION 0.3.0 LANGUAGES CXX)
+project(AiverseSimulation VERSION 0.3.1 LANGUAGES CXX)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -7,26 +7,29 @@ include(CMakePackageConfigHelpers)
 option(AIVERSE_SIMULATION_WITH_PROCESS
        "Build the bridge to aiverse::lib::process, the JSON scenario format and aiverse-sim" ON)
 
-# Classroom models: header-only, standard library only.
+# Both entry points use the same header-only engine World.
+include(cmake/AiverseProcess.cmake)
+aiverse_simulation_resolve_engine(AIVERSE_SIMULATION_ENGINE)
 add_library(aiverse_simulation INTERFACE)
 add_library(Aiverse::Simulation ALIAS aiverse_simulation)
 target_compile_features(aiverse_simulation INTERFACE cxx_std_20)
 target_include_directories(aiverse_simulation INTERFACE
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
     "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+target_include_directories(aiverse_simulation SYSTEM INTERFACE
+    "$<BUILD_INTERFACE:${AIVERSE_SIMULATION_ENGINE}>"
+    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/aiverse-simulation-engine>")
 set_target_properties(aiverse_simulation PROPERTIES EXPORT_NAME Simulation)
 
 if(AIVERSE_SIMULATION_WITH_PROCESS)
     include(FetchContent)
-    include(cmake/AiverseProcess.cmake)
-    aiverse_simulation_resolve_process(AIVERSE_PROCESS_INCLUDE_DIR)
 
     # The engine solver, pinned by engine.lock.json. Never copied into this repository.
     add_library(aiverse_simulation_process INTERFACE)
     add_library(Aiverse::SimulationProcess ALIAS aiverse_simulation_process)
     target_link_libraries(aiverse_simulation_process INTERFACE aiverse_simulation)
     target_include_directories(aiverse_simulation_process SYSTEM INTERFACE
-        "$<BUILD_INTERFACE:${AIVERSE_PROCESS_INCLUDE_DIR}>")
+        "$<BUILD_INTERFACE:${AIVERSE_SIMULATION_ENGINE}/libraries/include>")
 
     find_package(nlohmann_json 3.11 QUIET)
     if(NOT nlohmann_json_FOUND)
@@ -70,6 +73,10 @@ endif()
 
 install(TARGETS aiverse_simulation EXPORT AiverseSimulationTargets)
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+# Keep the exported classroom target relocatable and the upstream MIT notice with ECS.h.
+install(FILES "${AIVERSE_SIMULATION_ENGINE}/engine/core/ECS.h"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aiverse-simulation-engine/engine/core")
+install(FILES LICENSE DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aiverse-simulation-engine")
 install(EXPORT AiverseSimulationTargets NAMESPACE Aiverse::
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/AiverseSimulation)
 write_basic_package_version_file(
@@ -97,6 +104,13 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
         add_executable(campus_tests tests/campus.cpp)
         target_link_libraries(campus_tests PRIVATE Aiverse::Simulation)
         add_test(NAME campus_queue COMMAND campus_tests)
+        add_executable(ecs_scenario_tests tests/ecs_scenarios.cpp)
+        target_link_libraries(ecs_scenario_tests PRIVATE Aiverse::Simulation)
+        if(AIVERSE_SIMULATION_WITH_PROCESS)
+            target_link_libraries(ecs_scenario_tests PRIVATE Aiverse::SimulationProcess)
+            target_compile_definitions(ecs_scenario_tests PRIVATE AIVERSE_TEST_PROCESS=1)
+        endif()
+        add_test(NAME ecs_scenarios COMMAND ecs_scenario_tests)
         add_executable(warehouse_tests tests/warehouse.cpp)
         target_link_libraries(warehouse_tests PRIVATE Aiverse::Simulation)
         add_test(NAME warehouse_queue COMMAND warehouse_tests)
@@ -109,6 +123,17 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
                      COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_plugin_manifest.py")
         endif()
         if(AIVERSE_SIMULATION_WITH_PROCESS)
+            if(AIVERSE_ROOT AND EXISTS "${AIVERSE_ROOT}/engine/sim/Simulation.cpp"
+                    AND EXISTS "${AIVERSE_ROOT}/engine/core/ApiVersion.h")
+                add_executable(ecs_native_tests tests/ecs_native.cpp
+                    "${AIVERSE_ROOT}/engine/sim/Simulation.cpp"
+                    "${AIVERSE_ROOT}/engine/sim/Replay.cpp"
+                    "${AIVERSE_ROOT}/engine/data/JsonCompose.cpp"
+                    "${AIVERSE_ROOT}/engine/data/Json.cpp"
+                    "${AIVERSE_ROOT}/engine/core/Fixed.cpp")
+                target_link_libraries(ecs_native_tests PRIVATE Aiverse::SimulationProcess)
+                add_test(NAME ecs_native_restore COMMAND ecs_native_tests)
+            endif()
             add_executable(process_bridge_tests tests/process_bridge.cpp)
             target_link_libraries(process_bridge_tests PRIVATE Aiverse::SimulationProcess)
             add_test(NAME process_bridge COMMAND process_bridge_tests)

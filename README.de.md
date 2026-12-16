@@ -10,7 +10,8 @@
 Ein C++20-Werkzeugkasten für Warteschlangen- und Prozessexperimente, den die
 AIVERSE-SDK-Familie gemeinsam nutzt. Er hat zwei Ebenen:
 
-- **Lernmodelle** (`Aiverse::Simulation`): nur Header, nur Standardbibliothek.
+- **Lernmodelle** ([`Aiverse::Simulation`](docs/ecs-scenarios.md)): Header mit AIVERSE ECS.
+  Die Engine-Welt speichert den Zustand jedes Schalters und jedes Lagergangs.
   Vergleichen Sie zwei Personalpläne eines Lagers anhand aggregierter
   Auftragszahlen oder untersuchen Sie einen einzelnen Uni-Helpdesk.
 - **Prozessszenarien** (`Aiverse::SimulationScenario`, `aiverse-sim`): ein
@@ -22,7 +23,7 @@ AIVERSE-SDK-Familie gemeinsam nutzt. Er hat zwei Ebenen:
   einen AIVERSE-Checkout, um sie direkt und offline zu nutzen, oder
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`, um nur die Lernmodelle zu bauen.
 
-Das Simulation SDK ist auch ein Plugin für AIVERSE Studio (Studio 4.0 oder neuer): Installieren Sie
+Das Simulation SDK ist auch ein Plugin für AIVERSE Studio (Studio 4.x und 5.x): Installieren Sie
 **Simulation SDK** aus dem [Katalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins), um das
 sandboxed Fenster **Szenarien** und die MCP-Werkzeuge `simulation_sdk_run`, `simulation_sdk_compare` und
 `simulation_sdk_examples` zu erhalten. Sie nutzen denselben Solver in WebAssembly. Siehe [docs/studio-plugin.md](docs/studio-plugin.md).

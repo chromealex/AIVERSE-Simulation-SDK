@@ -2,10 +2,42 @@
   "id": "ecs-scenarios",
   "owner": "simulation-sdk",
   "stage": "E9.2",
-  "status": "in-progress",
+  "status": "verified-locally",
   "engine": "08bcf4323df35bcc79960bf6eb946b77d1edd8e0",
-  "entrypoints": ["campus::simulate", "warehouse::simulate", "scenario::run", "scenario::compare"],
-  "compatibility": ["CSV v1", "JSON schema 1", "Aiverse::Simulation", "Aiverse::SimulationScenario"],
-  "verification": {},
+  "entrypoints": [
+    "campus::simulate",
+    "warehouse::simulate",
+    "scenario::run",
+    "scenario::compare",
+    "campus::serve",
+    "warehouse::advance",
+    "scenario::install",
+    "scenario::erase",
+    "native::register_scenarios",
+    "simulation_sdk_run",
+    "simulation_sdk_compare",
+    "simulation_sdk_examples",
+    "Scenarios"
+  ],
+  "compatibility": [
+    "CSV v1",
+    "JSON schema 1",
+    "Aiverse::Simulation",
+    "Aiverse::SimulationScenario"
+  ],
+  "verification": {
+    "api5": "12/12 native CTests with deterministic numeric mode, including deep/COW restore, checksums, replay and corrupt input rejection",
+    "baseline": "12 byte-identical CLI reports and both model demos",
+    "package": "6 SHA-256 checks, 3/3 tests with process disabled and standalone CMake consumer",
+    "wasm": "13/13 native CLI parity checks",
+    "studio": "30/30 checks per sandbox in Chromium with the real Studio 4.2 and API 5.0 frame scripts, en and ru. RPC simulated.",
+    "supply": "3/3 in a temporary combination with 2976873, including native persistence",
+    "not_run": [
+      "Studio 5 desktop and MCP",
+      "Linux and Windows",
+      "CI",
+      "full builds and release validation"
+    ]
+  },
   "handoff": "docs/agent-handoffs/ecs-scenarios-e92.md"
 }

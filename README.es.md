@@ -10,8 +10,8 @@
 Un conjunto de herramientas en C++20 para experimentos con colas y procesos,
 compartido por la familia de SDK de AIVERSE. Tiene dos capas:
 
-- **Modelos didácticos** (`Aiverse::Simulation`): solo cabeceras y solo la
-  biblioteca estándar. Compara dos planes de personal de un almacén con
+- **Modelos didácticos** ([`Aiverse::Simulation`](docs/ecs-scenarios.md)): cabeceras con ECS de AIVERSE.
+  El mundo del motor guarda el estado de cada mostrador y pasillo. Compara dos planes de personal de un almacén con
   recuentos agregados de solicitudes o explora un único mostrador de ayuda
   universitario.
 - **Escenarios de procesos** (`Aiverse::SimulationScenario`, `aiverse-sim`): un
@@ -24,7 +24,7 @@ compartido por la familia de SDK de AIVERSE. Tiene dos capas:
   sin red, o `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` para compilar solo los
   modelos didácticos.
 
-Simulation SDK también es un plugin de AIVERSE Studio (Studio 4.0 o posterior): instala
+Simulation SDK también es un plugin de AIVERSE Studio (Studio 4.x y 5.x): instala
 **Simulation SDK** desde el [catálogo](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) para tener
 la ventana **Escenarios** en sandbox y las herramientas MCP `simulation_sdk_run`, `simulation_sdk_compare` y
 `simulation_sdk_examples`. Ejecutan el mismo solver en WebAssembly. Consulta [docs/studio-plugin.md](docs/studio-plugin.md).

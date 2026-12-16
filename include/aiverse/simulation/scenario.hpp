@@ -25,7 +25,7 @@
 //   value object(); value array(); value number(std::int64_t); value boolean(bool);
 //   value string(std::string); void set(value&, const char*, value); void push(value&, value);
 
-#include <aiverselib/process/ProcessSimulation.h>
+#include <aiverse/simulation/scenario_ecs.hpp>
 #include <algorithm>
 #include <cstdint>
 #include <initializer_list>
@@ -36,8 +36,6 @@
 #include <vector>
 
 namespace aiverse::simulation::scenario {
-
-namespace P = aiverse::lib::process;
 
 inline constexpr int schema = 1;
 
@@ -199,7 +197,9 @@ typename A::value summary(const P::Result& r, P::Time horizon) {
 template <class A>
 void write_run(typename A::value& out, const P::Scenario& s, std::uint64_t seed) {
     A::set(out, "horizonMs", A::number(s.horizon));
-    A::set(out, "result", summary<A>(P::run(s, seed), s.horizon));
+    World world;
+    const auto id = install(world, s);
+    A::set(out, "result", summary<A>(run(world, id, seed), s.horizon));
 }
 
 template <class A>
@@ -213,7 +213,10 @@ template <class A>
 void write_compare(typename A::value& out, const P::Scenario& b, const P::Scenario& v,
                    std::uint32_t repeats, std::uint64_t seed) {
     using V = typename A::value;
-    const auto c = P::compare(b, v, repeats, seed);
+    World world;
+    const auto baseline = install(world, b);
+    const auto variant = install(world, v);
+    const auto c = compare(world, baseline, variant, repeats, seed);
     V runs = A::array();
     for (const auto& r : c.runs) {
         V row = A::object();
@@ -233,8 +236,8 @@ void write_compare(typename A::value& out, const P::Scenario& b, const P::Scenar
     A::set(out, "meanCompletedDelta", A::number(c.meanCompletedDelta));
     A::set(out, "runs", std::move(runs));
     A::set(out, "sampleSeed", A::string(std::to_string(first)));
-    A::set(out, "sampleBaseline", summary<A>(P::run(b, first), b.horizon));
-    A::set(out, "sampleVariant", summary<A>(P::run(v, first), v.horizon));
+    A::set(out, "sampleBaseline", summary<A>(run(world, baseline, first), b.horizon));
+    A::set(out, "sampleVariant", summary<A>(run(world, variant, first), v.horizon));
 }
 
 template <class A>

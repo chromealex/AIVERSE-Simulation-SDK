@@ -45,6 +45,18 @@ non-integers and values outside solver limits are rejected with an error message
    the horizon cut work off.
 4. Keep seeds fixed when comparing iterations, so differences come from the scenario, not the randomness.
 
+## ECS ownership in 5.0
+
+Use one host `aiverse::World`. Open desks with `campus::open` and submit ordered
+visits through `campus::serve`. Call `warehouse::advance` once per minute on
+a warehouse returned by `warehouse::open`. Release the warehouse and its
+aisles with `warehouse::close`. For process plans use `scenario::install`,
+`scenario::run`, `scenario::compare` and `scenario::erase` from
+`scenario_ecs.hpp`. Store handles, release mutable references before
+copying a World, and use reports only for presentation. For a full API 5 host call
+`native::register_scenarios(sim)` once in setup. Run the `ecs_scenarios` and
+`ecs_native_restore` tests. See the [host example](../../docs/ecs-scenarios.md).
+
 ## Rules
 
 - Never write a second solver; the engine owns the algorithm. Extend the scenario layer in this repository.

@@ -10,8 +10,8 @@
 A C++20 toolkit for queueing and process experiments, shared by the AIVERSE
 SDK family. It has two layers:
 
-- **Classroom models** (`Aiverse::Simulation`): header-only, standard library
-  only. Compare two warehouse staffing plans using aggregate request counts, or
+- **Classroom models** ([`Aiverse::Simulation`](docs/ecs-scenarios.md)): header-only with the AIVERSE ECS.
+  The engine World owns each desk and warehouse aisle. Compare two warehouse staffing plans using aggregate request counts, or
   explore a single university help desk.
 - **Process scenarios** (`Aiverse::SimulationScenario`, `aiverse-sim`): a JSON
   scenario format and command-line tool on top of the AIVERSE engine's
@@ -22,7 +22,7 @@ SDK family. It has two layers:
   in place and build offline, or `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` to build
   only the classroom models.
 
-The Simulation SDK is also an AIVERSE Studio plugin (Studio 4.0 or newer): install
+The Simulation SDK is also an AIVERSE Studio plugin (Studio 4.x and 5.x): install
 **Simulation SDK** from the [catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) to get
 the sandboxed **Scenarios** window and the MCP tools `simulation_sdk_run`, `simulation_sdk_compare` and
 `simulation_sdk_examples`. They run the same solver in WebAssembly. See [docs/studio-plugin.md](docs/studio-plugin.md).

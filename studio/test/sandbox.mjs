@@ -9,15 +9,23 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // CI: npm i playwright; locally NODE_PATH may point at a global install
 
 const [dist, aiverse, cli, shot] = process.argv.slice(2);
-const source = readFileSync(join(aiverse, 'apps/studio-web/src/pluginSandbox.ts'), 'utf8');
+const source = readFileSync(join(aiverse, 'apps/studio-web/src/pluginSandbox.ts'), 'utf8').replaceAll('\r\n', '\n');
 const bootstrap = source.match(/export const FRAME_BOOTSTRAP = `([\s\S]*?)`;\n/)[1];
 const script = readFileSync(join(dist, 'main.js'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(dist, 'plugin.json'), 'utf8'));
-const examples = join(new URL('../..', import.meta.url).pathname, 'examples/scenarios');
+// The shared API version belongs to the selected host, independent of CMake's package version.
+const shared = source.includes('engineApiVersion: m.engineApiVersion');
+const api = shared ? readFileSync(join(aiverse, 'engine/core/ApiVersion.h'), 'utf8')
+  .match(/kApiVersionString\s*=\s*"(\d+\.\d+)"/)[1] : null;
+if (shared && (manifest.minApiVersion !== '5.0' || !api.startsWith('5.')))
+  throw new Error('Expected the Simulation SDK shared API 5 contract');
+console.log('Studio sandbox', api || 'legacy');
+const examples = join(fileURLToPath(new URL('../..', import.meta.url)), 'examples/scenarios');
 const cliJson = args => JSON.parse(execFileSync(cli, args, { encoding: 'utf8' }));
 const expectedRun = cliJson(['run', join(examples, 'baseline.json'), '--seed', '1']);
 const expectedCompare = cliJson(['compare', join(examples, 'baseline.json'), join(examples, 'extra_counter.json'), '--repeats', '20', '--seed', '1']);
@@ -65,13 +73,14 @@ function open(parent, mode, extra) {
     }
   });
   frame.addEventListener('load', () => frame.contentWindow.postMessage(Object.assign({ type: 'aiverse-plugin-init', token, mode,
+    apiVersion: window.API || 1, engineApiVersion: window.API || undefined,
     script: window.SCRIPT, locale: window.LOCALE, plugin: window.PLUGIN }, extra), '*'), { once: true });
   parent.appendChild(frame);
 }
 window.start = () => { open(document.getElementById('bg'), 'background', {}); open(document.getElementById('win'), 'window', { window: 'scenarios' }); };
 </script></body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
 const failures = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) failures.push(what); };
 try {
@@ -79,8 +88,8 @@ try {
     const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: shot && locale === 'ru' ? 2 : 1 });
     page.on('pageerror', e => failures.push('page error: ' + e.message));
     await page.setContent(host);
-    await page.evaluate(([boot, s, p, l]) => { window.BOOT = boot; window.SCRIPT = s; window.PLUGIN = p; window.LOCALE = l; window.start(); },
-      [bootstrap, script, { id: manifest.id, version: manifest.version, title: manifest.title }, locale]);
+    await page.evaluate(([boot, s, p, l, version]) => { window.API = version; window.BOOT = boot; window.SCRIPT = s; window.PLUGIN = p; window.LOCALE = l; window.start(); },
+      [bootstrap, script, { id: manifest.id, version: manifest.version, title: manifest.title }, locale, api]);
     await page.waitForFunction(() => window.log.filter(x => x.endsWith(':ready') || x.includes(':error:')).length >= 2, null, { timeout: 20000 });
     const log = await page.evaluate(() => window.log);
     check(log.includes('window.register:scenarios'), `${locale}: activate registers the scenarios window`);

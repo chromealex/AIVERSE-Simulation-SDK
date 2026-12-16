@@ -10,8 +10,8 @@
 대기열과 프로세스 실험을 위한 C++20 도구 모음으로, AIVERSE SDK 제품군이 함께
 사용합니다. 두 개의 계층이 있습니다.
 
-- **학습용 모델**(`Aiverse::Simulation`): 헤더 전용이며 표준 라이브러리만
-  사용합니다. 집계된 요청 수로 창고의 두 인력 계획을 비교하거나 대학 도움 데스크
+- **학습용 모델**([`Aiverse::Simulation`](docs/ecs-scenarios.md)): AIVERSE ECS를 사용하는 헤더 전용 라이브러리입니다.
+  엔진 월드에서 각 창구와 통로의 상태를 관리합니다. 집계된 요청 수로 창고의 두 인력 계획을 비교하거나 대학 도움 데스크
   하나를 살펴볼 수 있습니다.
 - **프로세스 시나리오**(`Aiverse::SimulationScenario`, `aiverse-sim`): AIVERSE
   엔진의 이산 사건 솔버 `aiverse::lib::process`(리소스 풀, 용량 캘린더, 우선순위,
@@ -21,7 +21,7 @@
   지정하면 그 자리의 헤더로 오프라인 빌드할 수 있고,
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`를 지정하면 학습용 모델만 빌드합니다.
 
-Simulation SDK는 AIVERSE Studio 플러그인이기도 합니다(Studio 4.0 이상).
+Simulation SDK는 AIVERSE Studio 플러그인이기도 합니다(Studio 4.x 및 5.x).
 [카탈로그](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)에서 **Simulation SDK**를 설치하면
 샌드박스 **시나리오** 창과 MCP 도구 `simulation_sdk_run`, `simulation_sdk_compare`, `simulation_sdk_examples`를
 쓸 수 있습니다. 같은 솔버를 WebAssembly로 실행합니다. 자세한 내용은 [docs/studio-plugin.md](docs/studio-plugin.md)를 참고하세요.

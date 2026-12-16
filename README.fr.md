@@ -10,8 +10,8 @@
 Une boîte à outils C++20 pour des expériences sur les files d’attente et les
 processus, partagée par la famille de SDK AIVERSE. Elle comporte deux couches :
 
-- **Modèles pédagogiques** (`Aiverse::Simulation`) : en-têtes seuls,
-  bibliothèque standard uniquement. Comparez deux plans d’effectifs d’un
+- **Modèles pédagogiques** ([`Aiverse::Simulation`](docs/ecs-scenarios.md)) : en-têtes avec ECS AIVERSE.
+  Le monde du moteur conserve les données de chaque guichet et de chaque allée. Comparez deux plans d’effectifs d’un
   entrepôt à partir de nombres agrégés de demandes, ou explorez un seul
   guichet d’aide universitaire.
 - **Scénarios de processus** (`Aiverse::SimulationScenario`, `aiverse-sim`) : un
@@ -24,7 +24,7 @@ processus, partagée par la famille de SDK AIVERSE. Elle comporte deux couches :
   compiler hors ligne, ou `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` pour ne
   compiler que les modèles pédagogiques.
 
-Le Simulation SDK est aussi un plugin d’AIVERSE Studio (Studio 4.0 ou plus récent) : installez
+Le Simulation SDK est aussi un plugin d’AIVERSE Studio (Studio 4.x et 5.x) : installez
 **Simulation SDK** depuis le [catalogue](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) pour
 obtenir la fenêtre **Scénarios** en sandbox et les outils MCP `simulation_sdk_run`, `simulation_sdk_compare` et
 `simulation_sdk_examples`. Ils exécutent le même solveur en WebAssembly. Voir [docs/studio-plugin.md](docs/studio-plugin.md).
