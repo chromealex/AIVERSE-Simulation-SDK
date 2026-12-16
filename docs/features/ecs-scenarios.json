@@ -37,7 +37,10 @@
       "Linux and Windows",
       "CI",
       "full builds and release validation"
-    ]
+    ],
+    "float": "1/1 API 5 ecs_native_restore with AIVERSE_NUMERIC_FLOAT=1",
+    "native_studio": "Studio 4.2 with live MCP, synthetic fixture, running page, examples, full run and comparison JSON matched CLI"
   },
-  "handoff": "docs/agent-handoffs/ecs-scenarios-e92.md"
+  "handoff": "docs/agent-handoffs/ecs-scenarios-e92.md",
+  "implementation": "5b649a88048f26bca27d6057ef0a101a1942295a"
 }
