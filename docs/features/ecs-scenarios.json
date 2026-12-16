@@ -1,0 +1,11 @@
+{
+  "id": "ecs-scenarios",
+  "owner": "simulation-sdk",
+  "stage": "E9.2",
+  "status": "in-progress",
+  "engine": "08bcf4323df35bcc79960bf6eb946b77d1edd8e0",
+  "entrypoints": ["campus::simulate", "warehouse::simulate", "scenario::run", "scenario::compare"],
+  "compatibility": ["CSV v1", "JSON schema 1", "Aiverse::Simulation", "Aiverse::SimulationScenario"],
+  "verification": {},
+  "handoff": "docs/agent-handoffs/ecs-scenarios-e92.md"
+}
