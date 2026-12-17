@@ -151,3 +151,8 @@ supply branch, catalog or remotes.
 
 Next, repeat the live plugin check after the package version changes to 5.0.0.
 No CI, Windows, catalog publication or final release package verification.
+
+The Studio compatibility branch integrates 1a531c22b1e7de981c5d7fc41b14ac389f7bd2a2.
+The engine pin stays at 78c8b66094 with the ECS header included in the lock.
+The plugin keeps the Studio range >=4.0.0 <5.1.0. This branch is for
+integration tests. No release tag or catalog archive is attached to it.
