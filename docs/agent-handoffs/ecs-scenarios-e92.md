@@ -105,3 +105,49 @@ The first current-tree compile of f8e1b87 plus Studio range changes failed
 in tests/ecs_native.cpp. GameModule is now a final SystemRegistration and
 the virtual test host is no longer valid. Keep the existing typed callbacks
 and choose the fixture base at compile time. No scenario storage changes.
+
+### Local E9.2 and Studio compatibility result
+
+Integration a1711ebf5b5d3979d1307cbecae486be41b131c9 on codex/e92-studio50
+combines f8e1b87ca898c7bd644c082284654c07d2c4af2f and
+1aca9d7b21b07207011e439f542ad54f9cf45528. No changes to the independent
+supply branch, catalog or remotes.
+
+- studio/plugin.json, tools/check_plugin_manifest.py, docs/studio-plugin.md
+  and all nine README files keep Studio >=4.0.0 <5.1.0, shared API 5.0
+  with legacy sandbox support. studio/test/sandbox.mjs retains portable
+  file URLs and CRLF support. The permission list remains empty.
+- engine.lock.json retains published 78c8b660945627e04f0d2ea17ec678a91e88b6ba.
+  Checked all six SHA-256 values against Git sources. The candidate has
+  a different ECS.h. Its native host registers a concrete system.
+  tests/ecs_native.cpp selects the fixture base at compile time. No
+  changes to production components, registration or assertions.
+- AppleClang, Debug, -g0 -Wall -Wextra -Werror, offline CMake build with
+  two jobs and local JSON headers. Ninja was unavailable, so used Unix
+  Makefiles. After fixing the initial host compile failure, CTest passed
+  12/12 with AIVERSE_ROOT at the published pin and 12/12 at
+  fb8fc269dc78b6305498776c074472bd88abe7f0. Includes restore, replay
+  and access checks. Candidate and pinned CLI agreed byte for byte
+  on baseline and comparison with extra_counter at seed 7, repeats 20.
+- Emscripten Release on the pin, wasm/parity.mjs versus the candidate
+  CLI passed 13/13 including rejection of an unknown JSON field.
+  studio/test/sandbox.mjs passed all 30 checks per bootstrap in Chromium
+  with simulated RPC on v4.2.0 and the candidate API 5.0.
+- Packaged studio/build.mjs output via tools/package_plugin.py. Initial
+  verification used a generic directory and expected bare ZIP names.
+  The package uses the simulation-sdk directory. Studio manager.verify
+  passed there. Scanned both ZIP entries and decoded embedded Wasm for
+  private paths. Local 0.3.1 ZIP 138619 bytes, SHA-256
+  0ace34f59774c0ec04f3efff8c31319c25c769eebf735129c13c30d7a07a9e90.
+- Actual linked Linux ARM64 WebKitGTK 2.50.6 under Xvfb, offline two-CPU
+  container, isolated temporary triggerlab copy and plugin home. Used
+  a temporary adaptation of the Studio smoke harness for Linux paths
+  and baseline.json plus extra_counter.json. The plugin reached running.
+  simulation_sdk_examples returned both inputs. simulation_sdk_run
+  and simulation_sdk_compare matched full CLI JSON, seed 7, repeats 20.
+  Host source 0de4a67e522f6d867a3ba666e2b1b7960d6e98a3 plus the three
+  hierarchy files in the engine handoff docs/handoff/studio-html5/gtk-effects-50.md.
+  The host reports package 4.2.0 and shared API 5.0.
+
+Next, repeat the live plugin check after the package version changes to 5.0.0.
+No CI, Windows, catalog publication or final release package verification.
