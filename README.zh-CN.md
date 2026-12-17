@@ -18,7 +18,7 @@
   AIVERSE 的检出目录即可就地使用并离线构建；设置
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` 则只构建教学模型。
 
-Simulation SDK 也是 AIVERSE Studio 插件（Studio 4.0 或更高版本）：从
+Simulation SDK 也是 AIVERSE Studio 插件（Studio `>=4.0.0 <5.1.0`）：从
 [目录](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)安装 **Simulation SDK**，即可使用沙箱中的
 **场景**窗口以及 MCP 工具 `simulation_sdk_run`、`simulation_sdk_compare` 和 `simulation_sdk_examples`。它们用
 WebAssembly 运行同一个求解器。详见 [docs/studio-plugin.md](docs/studio-plugin.md)。

@@ -10,14 +10,15 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'); // CI: npm i playwright; locally NODE_PATH may point at a global install
 
 const [dist, aiverse, cli, shot] = process.argv.slice(2);
 const source = readFileSync(join(aiverse, 'apps/studio-web/src/pluginSandbox.ts'), 'utf8');
-const bootstrap = source.match(/export const FRAME_BOOTSTRAP = `([\s\S]*?)`;\n/)[1];
+const bootstrap = source.match(/export const FRAME_BOOTSTRAP = `([\s\S]*?)`;\r?\n/)[1];
 const script = readFileSync(join(dist, 'main.js'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(dist, 'plugin.json'), 'utf8'));
-const examples = join(new URL('../..', import.meta.url).pathname, 'examples/scenarios');
+const examples = join(fileURLToPath(new URL('../..', import.meta.url)), 'examples/scenarios');
 const cliJson = args => JSON.parse(execFileSync(cli, args, { encoding: 'utf8' }));
 const expectedRun = cliJson(['run', join(examples, 'baseline.json'), '--seed', '1']);
 const expectedCompare = cliJson(['compare', join(examples, 'baseline.json'), join(examples, 'extra_counter.json'), '--repeats', '20', '--seed', '1']);
@@ -71,7 +72,7 @@ function open(parent, mode, extra) {
 window.start = () => { open(document.getElementById('bg'), 'background', {}); open(document.getElementById('win'), 'window', { window: 'scenarios' }); };
 </script></body></html>`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
 const failures = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) failures.push(what); };
 try {

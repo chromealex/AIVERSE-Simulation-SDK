@@ -22,7 +22,7 @@
   брать их на месте и собирать без сети, или задайте
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`, чтобы собрать только учебные модели.
 
-Simulation SDK — ещё и плагин AIVERSE Studio (Studio 4.0 или новее): установите
+Simulation SDK — ещё и плагин AIVERSE Studio (Studio `>=4.0.0 <5.1.0`): установите
 **Simulation SDK** из [каталога](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins), чтобы получить
 окно **«Сценарии»** в песочнице и MCP-инструменты `simulation_sdk_run`, `simulation_sdk_compare` и
 `simulation_sdk_examples`. Они запускают тот же солвер в WebAssembly. Подробнее: [docs/studio-plugin.md](docs/studio-plugin.md).
