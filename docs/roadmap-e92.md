@@ -18,3 +18,11 @@ shows how to run a plan and register the component schemas.
 Consult the [handoff](agent-handoffs/ecs-scenarios-e92.md) before integrating
 the independent settlement work. Native Studio 5 and release verification
 remain with the integrator.
+
+## Studio 5.0 integration
+
+Combine E9.2 with Studio 4.x and 5.0 support from 1aca9d7. Verify the
+published 78c8b66094 pin and the 5.0 candidate separately. The candidate
+uses concrete systems, while the pinned test host still inherits a virtual
+module. Adapt the test fixture without introducing parallel scenario state.
+Validate the six header hashes, native replay and sandbox on both APIs.

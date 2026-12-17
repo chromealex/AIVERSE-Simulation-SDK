@@ -98,3 +98,10 @@ also selected for release. Recheck the combined plugin and native Studio
 was available here. Windows, Linux, CI, full engine gates and release
 publication were outside this run. No migration of old engine saves or
 serialization of transient solver heaps is provided.
+
+### Local Studio 5.0 integration plan
+
+The first current-tree compile of f8e1b87 plus Studio range changes failed
+in tests/ecs_native.cpp. GameModule is now a final SystemRegistration and
+the virtual test host is no longer valid. Keep the existing typed callbacks
+and choose the fixture base at compile time. No scenario storage changes.

@@ -2,6 +2,7 @@
 #include <engine/core/ApiVersion.h>
 #include <engine/sim/Replay.h>
 #include <iostream>
+#include <type_traits>
 
 using namespace aiverse;
 using namespace aiverse::simulation;
@@ -9,10 +10,15 @@ static_assert(kApiVersionMajor == 5);
 
 #define CHECK(x) do { if (!(x)) throw std::runtime_error(#x); } while (false)
 
-struct Host final : GameModule {
+// The published API 5 pin uses virtual modules. The release host registers
+// a concrete type and owns it through a final GameModule wrapper.
+struct ConcreteHost {};
+using TestBase = std::conditional_t<std::is_polymorphic_v<GameModule>, GameModule, ConcreteHost>;
+
+struct Host final : TestBase {
     Entity desk, warehouseId, plan;
-    std::string name() const override { return "ecs-scenarios"; }
-    void setup(Simulation& sim, const Json&, const Json&) override {
+    std::string name() const { return "ecs-scenarios"; }
+    void setup(Simulation& sim, const Json&, const Json&) {
         native::register_scenarios(sim);
         auto& world = sim.world();
         desk = campus::open(world);
@@ -26,15 +32,15 @@ struct Host final : GameModule {
                 (void)warehouse::advance(host.world(), warehouseId, {{7, 0, 0, 1}, {3, 0, 0, 1}});
             });
     }
-    void applyCommand(Simulation& sim, const Command& cmd) override {
+    void applyCommand(Simulation& sim, const Command& cmd) {
         if (cmd.type == 709) {
             const auto pool = sim.world().tryGetConst<scenario::PlanEntities>(plan)->pools.front();
             sim.world().get<scenario::PoolSpec>(pool).value.capacity = 1;
         }
     }
-    void hashState(Simulation&, Hasher&) override {}
-    bool serializeState(Simulation&, Archive&) override { return true; }
-    int result(Simulation&) override { return 0; }
+    void hashState(Simulation&, Hasher&) {}
+    bool serializeState(Simulation&, Archive&) { return true; }
+    int result(Simulation&) { return 0; }
 };
 
 struct Match {

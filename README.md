@@ -22,7 +22,7 @@ SDK family. It has two layers:
   in place and build offline, or `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF` to build
   only the classroom models.
 
-The Simulation SDK is also an AIVERSE Studio plugin (Studio 4.x and 5.x): install
+The Simulation SDK is also an AIVERSE Studio plugin (Studio `>=4.0.0 <5.1.0`): install
 **Simulation SDK** from the [catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins) to get
 the sandboxed **Scenarios** window and the MCP tools `simulation_sdk_run`, `simulation_sdk_compare` and
 `simulation_sdk_examples`. They run the same solver in WebAssembly. See [docs/studio-plugin.md](docs/studio-plugin.md).

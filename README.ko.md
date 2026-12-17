@@ -21,7 +21,7 @@
   지정하면 그 자리의 헤더로 오프라인 빌드할 수 있고,
   `-DAIVERSE_SIMULATION_WITH_PROCESS=OFF`를 지정하면 학습용 모델만 빌드합니다.
 
-Simulation SDK는 AIVERSE Studio 플러그인이기도 합니다(Studio 4.x 및 5.x).
+Simulation SDK는 AIVERSE Studio 플러그인이기도 합니다(Studio `>=4.0.0 <5.1.0`).
 [카탈로그](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)에서 **Simulation SDK**를 설치하면
 샌드박스 **시나리오** 창과 MCP 도구 `simulation_sdk_run`, `simulation_sdk_compare`, `simulation_sdk_examples`를
 쓸 수 있습니다. 같은 솔버를 WebAssembly로 실행합니다. 자세한 내용은 [docs/studio-plugin.md](docs/studio-plugin.md)를 참고하세요.
